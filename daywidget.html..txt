@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Day Checker Widget</title>
+<style>
+body{
+  font-family: Arial;
+  background:#f2f2f2;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.widget{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  text-align:center;
+  width:220px;
+}
+.day{
+  font-size:22px;
+  font-weight:bold;
+}
+.status{
+  font-size:18px;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="widget">
+  <div class="day" id="day"></div>
+  <div id="date"></div>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+let today = new Date();
+let days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+let dayName = days[today.getDay()];
+let dateNum = today.getDate();
+
+document.getElementById("day").innerText = dayName;
+document.getElementById("date").innerText = today.toDateString();
+
+if(dateNum % 2 === 0){
+  document.getElementById("status").innerText = "Even Day";
+}else{
+  document.getElementById("status").innerText = "Odd Day";
+}
+</script>
+
+</body>
+</html>
